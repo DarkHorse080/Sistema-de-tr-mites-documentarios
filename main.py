@@ -6,9 +6,10 @@ from reportes import generar_reporte
 from cambio_estado import cambiar_estado
 from exportacion import exportar_csv
 from ordenamiento import ordenar
+from eliminar import eliminar_tramite
 """
 Módulo Principal:
-- Muestra el menú con 8 opciones usando match-case.
+- Muestra el menú con 9 opciones usando match-case.
 - Conecta e integra todos los módulos desarrollados.
 """
 def mostrar_menu():
@@ -28,7 +29,8 @@ def mostrar_menu():
     print("5. Generar reporte de solicitantes")
     print("6. Cambiar estado del trámite")
     print("7. Exportar a CSV")
-    print("8. Salir")
+    print("8. Eliminar trámite")
+    print("9. Salir")
     print("="*45)
 
 def main():
@@ -36,12 +38,12 @@ def main():
     Propósito: Ejecuta el bucle principal del sistema gestionando la opción elegida por el usuario.
     Parámetros: Ninguno.
     Retorna: No retorna valores, opera de forma interactiva en la consola.
-    Condiciones: Si el usuario selecciona '8', rompe el bucle y finaliza el programa; si ingresa una
+    Condiciones: Si el usuario selecciona '9', rompe el bucle y finaliza el programa; si ingresa una
     opción inválida, muestra un mensaje de error.
     """
     while True:
         mostrar_menu()
-        opcion = input("Seleccione una opción (1-8): ").strip()
+        opcion = input("Seleccione una opción (1-9): ").strip()
 
         match opcion:
             case "1":
@@ -66,6 +68,9 @@ def main():
                 print("\n[Módulo de Exportación a CSV]")
                 exportar_csv()
             case "8":
+                print("\n[Módulo de Eliminación]")
+                eliminar_tramite()
+            case "9":
                 print("\n¡Saliendo del sistema Mesa de Partes Digital!")
                 break
             case _:
